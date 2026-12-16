@@ -1,13 +1,8 @@
-# Lộ trình DevOps: Linux → Docker → Kubernetes → CI/CD lên EC2
+# Lộ trình CI/CD cho backend Java
 
-Mục tiêu là tự build, kiểm thử, đóng gói và deploy ứng dụng Spring Boot hiện có lên một EC2 sandbox bằng GitHub Actions. App dùng Java 17, Spring Boot 3.5.16, Maven và Actuator. `/api/hello` là API mẫu; `/actuator/health`, `/actuator/health/liveness`, `/actuator/health/readiness` dùng để kiểm tra trạng thái.
+Mục tiêu là tự build, kiểm thử và phát hành ứng dụng Spring Boot bằng GitHub Actions. App dùng Java 17, Maven và Actuator. `/api/hello` là API mẫu và `/actuator/health/readiness` dùng để kiểm tra app sẵn sàng nhận request.
 
-## Nguyên tắc học
-
-- Làm theo thứ tự trong [learning-path.md](learning-path.md) và hoàn thành bài tập tương ứng trước khi chuyển phần.
-- Mỗi thay đổi nên nằm trong Git commit nhỏ; ghi lệnh đã chạy, output quan trọng và lỗi đã xử lý vào `exercises/NOTES.md`.
-- Làm Linux, Docker, Kubernetes và CI trên máy local/GitHub trước. Chỉ tạo EC2 ở giai đoạn cuối.
-- “Production-ready” là mục tiêu học tập: pipeline cần quyền tối thiểu, artifact bất biến, kiểm tra sau deploy, rollback, logging và quản lý secrets. Một EC2 đơn lẻ vẫn không phải hạ tầng production có HA.
+**Bài 01 đã hoàn thành.** Tiếp theo là [bài 03 · Docker](../exercises/03-docker-multistage.md), sau đó học Kubernetes cơ bản trước khi viết CI. Xem [lộ trình học](learning-path.md) để theo các bước từ CI đến CD lên EC2.
 
 ## Chạy app hiện tại
 

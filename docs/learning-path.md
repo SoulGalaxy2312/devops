@@ -1,55 +1,23 @@
-# Kiến thức cần nắm
+# Lộ trình CI/CD cho backend Java
 
-## 1. Git và ứng dụng
-- Git: working tree/index/commit, branch, merge, tag, pull request, revert, `.gitignore`.
-- Java/JVM: JDK/JRE, process, heap cơ bản, biến môi trường và exit code.
-- Spring Boot: REST, dependency injection, cấu hình ngoài source, Actuator, graceful shutdown.
-- Maven: lifecycle `test`, `package`, `verify`; dependency/plugin, JAR executable.
-- Testing: unit/integration/smoke test; kiểm tra API và health endpoint.
+Mục tiêu là tự viết pipeline GitHub Actions để kiểm thử ứng dụng Spring Boot, phát hành container image và triển khai lên EC2 sandbox.
 
-## 2. Linux
-- Filesystem, đường dẫn, mount, user/group, quyền, ownership, `sudo` và nguyên tắc không chạy app bằng root.
-- Shell: biến, pipe, redirect, quoting, script exit code, cron/systemd.
-- Process/signals: PID, `SIGTERM`/`SIGKILL`, port, file descriptor, memory/disk.
-- Log: stdout/stderr, journald, log rotation, timestamp và cách tìm lỗi.
-- Networking: IP, DNS, route, TCP, port, HTTP, TLS, firewall, reverse proxy.
-- SSH: key pair, `known_hosts`, `authorized_keys`, quyền file private key; không chia sẻ key.
+| Thứ tự | Bài | Kết quả cần đạt |
+| --- | --- | --- |
+| Đã hoàn thành | [01 · Linux CLI](../exercises/01-linux-cli.md) | Nắm các lệnh cơ bản, tiến trình và log. |
+| Tiếp theo | [03 · Docker](../exercises/03-docker-multistage.md) | Hiểu Dockerfile nhiều stage, image, container, port, biến môi trường và readiness. |
+| 2 | [04 · Kubernetes](../exercises/04-kubernetes-local.md) | Đọc được manifest Deployment và Service. Hiểu Pod, probe, rollout và rollback. |
+| 3 | [05 · GitHub Actions CI](../exercises/05-github-actions-ci.md) | PR và push chạy `mvn --batch-mode verify`. Tự đọc log khi test fail và phân biệt cache với artifact. |
+| 4 | [06 · Publish image](../exercises/06-image-publish.md) | Phát hành image đã kiểm thử lên GHCR và truy ra bản build theo commit hoặc digest. |
+| 5 | [07 · EC2 sandbox](../exercises/07-ec2-sandbox.md) | Chạy thử image thủ công trên EC2 và kiểm tra readiness trước khi tự động hóa. |
+| 6 | [08 · Secrets](../exercises/08-secret-management.md) | Tập trung vào GitHub Actions, cấu hình runtime và quyền truy cập AWS phục vụ deploy. |
+| 7 | [09 · CD lên EC2](../exercises/09-cd-to-ec2.md) | Deploy đúng image đã phát hành, kiểm tra readiness và thử rollback. |
+| Tổng kết | [10 · Capstone](../exercises/10-capstone.md) | Thực hành toàn luồng từ PR đến deploy, xử lý lỗi và dọn tài nguyên. |
 
-## 3. Docker
-- Image, layer, container, registry, tag và digest.
-- Dockerfile, build context, `.dockerignore`, cache, multi stage build.
-- Port mapping, network, volume, environment variable và container lifecycle.
-- Chạy non-root, image base, cập nhật CVE, image nhỏ và reproducible build.
-- Logs, healthcheck, resource limits, signal handling và graceful shutdown.
-- Docker Compose cho môi trường nhiều service; phân biệt dữ liệu ephemeral và persistent.
+## Phạm vi thực hành trên Mac
 
-## 4. Kubernetes local
-- Cluster, node, namespace, pod, Deployment, ReplicaSet, Service, Ingress.
-- Desired state/reconciliation, labels/selectors, manifest YAML và `kubectl`.
-- ConfigMap/Secret, requests/limits, probes, rollout/rollback.
-- Storage, networking, service discovery, logs/events và debug CrashLoop/ImagePullBackOff.
-- Kustomize/Helm khi đã hiểu manifest cơ bản.
-- Kind/minikube local mô phỏng Kubernetes; EC2 đơn lẻ không nên được hiểu là managed Kubernetes.
+Ở bài 03, ưu tiên build và chạy một container. Nếu Docker local quá chậm, có thể thực hành build và kiểm tra image trên runner Linux của GitHub khi làm bài 05–06.
 
-## 5. GitHub Actions CI/CD
-- Workflow, event, job, step, runner, artifact, cache, `needs`, concurrency.
-- Trigger pull request/push/tag/manual; branch protection và required checks.
-- Permissions tối thiểu cho `GITHUB_TOKEN`; secrets/environment protection; không in secret vào log.
-- CI test/build một lần; image tag theo commit SHA và ưu tiên promotion cùng digest.
-- Action pinning/version update, dependency/secret/image scan, SBOM/provenance.
-- CD staging, approval, health check, rollback, deploy log và xử lý lỗi.
+Ở bài 04, trước mắt hãy đọc manifest và giải thích luồng từ Service đến Pod, readiness ảnh hưởng thế nào đến việc nhận request, và Deployment rollout ra sao. Có thể để phần chạy cluster local sang sau. Bài 09 triển khai lên EC2, nên bạn có thể thực hiện bài này mà chưa dựng cluster Kubernetes.
 
-## 6. AWS EC2 và vận hành
-- Region/AZ, VPC, subnet, route table, Internet Gateway, public IP, Security Group.
-- EC2/AMI/instance type/EBS, IAM user/role/policy, STS và least privilege.
-- SSH hoặc Systems Manager; GitHub OIDC để cấp credential AWS ngắn hạn cho workflow.
-- Billing/credits/free-tier eligibility, budget alerts, region và teardown.
-- Artifact registry (ví dụ GHCR), pull image trên EC2, systemd hoặc Compose, reverse proxy/TLS.
-- Observability: log, health, metrics cơ bản; backup, rollback, RTO/RPO và giới hạn của single instance.
-
-## Tiêu chí hoàn tất lộ trình
-- Có thể dựng app từ source trên máy mới bằng hướng dẫn rõ ràng.
-- Có thể build image nhiều stage, chạy non-root và kiểm tra health.
-- Có thể triển khai app lên Kubernetes local, debug lỗi và rollback.
-- Pull request tự chạy test; release workflow build/publish artifact và deploy lên EC2 sandbox có kiểm soát.
-- Có runbook deploy/rollback/teardown và không để credential dài hạn trong repository.
+[Bài 02 · systemd](../exercises/02-linux-service.md) có thể học khi cần quản lý service trực tiếp trên Linux. Trước khi tạo EC2, đọc [AWS cost and safety](aws-cost-and-safety.md) và chuẩn bị cách dọn tài nguyên sau lab.
